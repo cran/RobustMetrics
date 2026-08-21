@@ -4,7 +4,7 @@
 #'
 #' @param actual	A vector of actual values (1/0 or TRUE/FALSE)
 #' @param predicted A vector of predicted probabilities (numeric values in \eqn{[0,1]})
-#' @param d A vector of length 4
+#' @param d A nonnegative numeric vector of length 4 with robust-MCC parameters
 #'
 #' @details
 #' Instead of a precision-recall curve, a recall / 1-precision curve is plotted
@@ -17,7 +17,7 @@
 #' @return ROC curve.
 #'
 #' @references
-#' Holzmann, H., Klar, B. (2024). Robust performance metrics for imbalanced classification problems.
+#' Holzmann, H., Klar, B. (2026). Robust performance metrics for imbalanced classification problems.
 #' arXiv:2404.07661. \href{https://arxiv.org/abs/2404.07661}{LINK}
 #'
 #' @examples
@@ -32,6 +32,18 @@
 #' @importFrom graphics points
 #' @export
 ROC_curve <- function(actual, predicted, d = c(0.01,0.05,0.1,0.5)) {
+
+  if (length(actual) != length(predicted))
+    stop("'actual' and 'predicted' should have the same length.")
+  if (!(is.logical(actual) || is.numeric(actual)) || !all(actual %in% c(0L, 1L)))
+    stop("'actual' should only consist of TRUE/FALSE or 1/0.")
+  if (!is.numeric(predicted) || anyNA(predicted) || any(predicted < 0 | predicted > 1))
+    stop("'predicted' should contain numeric probabilities in [0, 1].")
+  if (!is.numeric(d) || length(d) != 4L || anyNA(d) || any(d < 0))
+    stop("'d' should be a nonnegative numeric vector of length 4.")
+  actual_logical <- as.logical(actual)
+  if (all(actual_logical) || !any(actual_logical))
+    stop("'actual' should contain both classes.")
 
   confusion_matrix <- function(actual, predicted) {
     actual <- as.logical(actual)

@@ -18,13 +18,15 @@
 #' * `actual` and `predicted` or
 #' * `TP`, `FN`, `FP` and `TN`.
 #'
-#' If \eqn{d_1=\beta^2, d_0=c=0}, the robust F-Beta Score coincides with the F-Beta Score.
+#' The robust family requires \eqn{d_0>0}, \eqn{d_1\geq 0}, \eqn{c\geq 0}, and
+#' \eqn{d_0+d_1-c>0}. The classical F-Beta Score is recovered for
+#' \eqn{d_0=c=0} and \eqn{d_1=\beta^2>0}.
 #' @md
 #'
 #' @return robust F-Beta Score with two additional parameters.
 #'
 #' @references
-#' Holzmann, H., Klar, B. (2024). Robust performance metrics for imbalanced classification problems.
+#' Holzmann, H., Klar, B. (2026). Robust performance metrics for imbalanced classification problems.
 #' arXiv:2404.07661. \href{https://arxiv.org/abs/2404.07661}{LINK}
 #'
 #' @examples
@@ -46,17 +48,23 @@ robFScore2 = function(actual = NULL, predicted = NULL, TP = NULL, FN = NULL,
   if (!valid_input)
     stop("Either {'predicted' and 'actual'} or {'TP', 'FN', 'FP', 'TN'} should be provided.")
 
-  if (d1 <= 0) stop("d1 should be positive.")
-  if (d0 < 0) stop("d0 should be nonnegative.")
-  if (c < 0) stop("c should be nonnegative.")
-  if (d0+d1-c <= 0) stop("d0+d1-c should be positive.")
+  if (!is.numeric(d1) || length(d1) != 1L || is.na(d1) || d1 < 0)
+    stop("'d1' should be a nonnegative number.")
+  if (!is.numeric(d0) || length(d0) != 1L || is.na(d0) || d0 < 0)
+    stop("'d0' should be a nonnegative number.")
+  if (!is.numeric(c) || length(c) != 1L || is.na(c) || c < 0)
+    stop("'c' should be a nonnegative number.")
+  if (d0 + d1 - c <= 0)
+    stop("'d0 + d1 - c' should be positive.")
+  if (d0 == 0 && c != 0)
+    stop("'d0' may be zero only for the classical F-Beta special case with c = 0.")
 
   if (is.null(TP)) {
     if (length(actual) != length(predicted))
       stop("'actual' and 'predicted' should have the same length")
-    if (!is.logical(actual) && !is.numeric(actual) && !all(actual %in% c(0L, 1L)))
+    if (!(is.logical(actual) || is.numeric(actual)) || !all(actual %in% c(0L, 1L)))
       stop("'actual' should only consist of TRUE/FALSE or 1/0")
-    if (!is.logical(predicted) && !is.numeric(predicted) && !all(predicted %in% c(0L, 1L)))
+    if (!(is.logical(predicted) || is.numeric(predicted)) || !all(predicted %in% c(0L, 1L)))
       stop("'predicted' should only consist of TRUE/FALSE or 1/0")
     TP <- sum(actual & predicted)   # True Positives
     FN <- sum(actual & !predicted)  # False Negatives

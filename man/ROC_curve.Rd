@@ -11,7 +11,7 @@ ROC_curve(actual, predicted, d = c(0.01, 0.05, 0.1, 0.5))
 
 \item{predicted}{A vector of predicted probabilities (numeric values in \eqn{[0,1]})}
 
-\item{d}{A vector of length 4}
+\item{d}{A nonnegative numeric vector of length 4 with robust-MCC parameters}
 }
 \value{
 ROC curve.
@@ -33,6 +33,6 @@ ROC_curve(actual, predicted, d=c(0.01,0.02,0.1,0.5))
 
 }
 \references{
-Holzmann, H., Klar, B. (2024). Robust performance metrics for imbalanced classification problems.
+Holzmann, H., Klar, B. (2026). Robust performance metrics for imbalanced classification problems.
 arXiv:2404.07661. \href{https://arxiv.org/abs/2404.07661}{LINK}
 }

@@ -23,7 +23,7 @@
 #' @return robust F-Beta Score.
 #'
 #' @references
-#' Holzmann, H., Klar, B. (2024). Robust performance metrics for imbalanced classification problems.
+#' Holzmann, H., Klar, B. (2026). Robust performance metrics for imbalanced classification problems.
 #' arXiv:2404.07661. \href{https://arxiv.org/abs/2404.07661}{LINK}
 #'
 #' @examples
@@ -45,15 +45,17 @@ robFScore = function(actual = NULL, predicted = NULL, TP = NULL, FN = NULL,
   if (!valid_input)
     stop("Either {'predicted' and 'actual'} or {'TP', 'FN', 'FP', 'TN'} should be provided.")
 
-  if (beta <= 0) stop("beta should be positive.")
-  if (d0<0) stop("d0 should be nonnegative.")
+  if (!is.numeric(beta) || length(beta) != 1L || is.na(beta) || beta <= 0)
+    stop("'beta' should be a positive number.")
+  if (!is.numeric(d0) || length(d0) != 1L || is.na(d0) || d0 < 0)
+    stop("'d0' should be a nonnegative number.")
 
   if (is.null(TP)) {
     if (length(actual) != length(predicted))
       stop("'actual' and 'predicted' should have the same length")
-    if (!is.logical(actual) && !is.numeric(actual) && !all(actual %in% c(0L, 1L)))
+    if (!(is.logical(actual) || is.numeric(actual)) || !all(actual %in% c(0L, 1L)))
       stop("'actual' should only consist of TRUE/FALSE or 1/0")
-    if (!is.logical(predicted) && !is.numeric(predicted) && !all(predicted %in% c(0L, 1L)))
+    if (!(is.logical(predicted) || is.numeric(predicted)) || !all(predicted %in% c(0L, 1L)))
       stop("'predicted' should only consist of TRUE/FALSE or 1/0")
     TP <- sum(actual & predicted)   # True Positives
     FN <- sum(actual & !predicted)  # False Negatives

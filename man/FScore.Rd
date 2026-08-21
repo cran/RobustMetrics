@@ -50,6 +50,6 @@ FScore(TP=4, FN=2, FP=1, TN=3)
 
 }
 \references{
-Holzmann, H., Klar, B. (2024). Robust performance metrics for imbalanced classification problems.
+Holzmann, H., Klar, B. (2026). Robust performance metrics for imbalanced classification problems.
 arXiv:2404.07661. \href{https://arxiv.org/abs/2404.07661}{LINK}
 }

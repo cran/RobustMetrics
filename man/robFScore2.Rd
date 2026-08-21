@@ -49,7 +49,9 @@ Provide either:
 \item \code{TP}, \code{FN}, \code{FP} and \code{TN}.
 }
 
-If \eqn{d_1=\beta^2, d_0=c=0}, the robust F-Beta Score coincides with the F-Beta Score.
+The robust family requires \eqn{d_0>0}, \eqn{d_1\geq 0}, \eqn{c\geq 0}, and
+\eqn{d_0+d_1-c>0}. The classical F-Beta Score is recovered for
+\eqn{d_0=c=0} and \eqn{d_1=\beta^2>0}.
 }
 \examples{
 actual <-    c(1,1,1,1,1,1,0,0,0,0)
@@ -59,6 +61,6 @@ robFScore2(TP=4, FN=2, FP=1, TN=3, d0 = 0.1, c = 1)
 
 }
 \references{
-Holzmann, H., Klar, B. (2024). Robust performance metrics for imbalanced classification problems.
+Holzmann, H., Klar, B. (2026). Robust performance metrics for imbalanced classification problems.
 arXiv:2404.07661. \href{https://arxiv.org/abs/2404.07661}{LINK}
 }
